@@ -51,6 +51,7 @@ header img{display:block;width:min(320px,85%);height:auto;margin:14px auto 4px}
 <div class="step" data-t="s3"></div>
 <h2 data-t="h2c"></h2>
 <div class="cap" id="cap"></div>
+<button class="btn sec" id="cp" data-t="cpb"></button>
 <button class="btn pri" id="share" data-t="share"></button>
 <button class="btn sec" id="save" data-t="save"></button>
 <div class="msg" id="msg"></div>
@@ -79,7 +80,7 @@ nm:"اسمك",wa:"أرسل اسمك إلى الحديقة على واتساب",
 tip:"عند الضغط على «انشر» يُنسخ نص المنشور تلقائيًا، فالصقه في منشورك، وأضف إشارة <bdi dir=\"ltr\">@quranicgarden</bdi> في القصة.",
 cap:p=>"زرتُ معرض تنوّع التربة في قطر في حديقة القرآن النباتية، بمناسبة اليوم العالمي للتربة 🌱\n"+p.replace('|','، ')+".\nوأنت، ما تعهّدك؟ تعال وزُر المعرض.\n📍 حديقة القرآن النباتية – المدينة التعليمية\n@quranicgarden\n#حديقة_القرآن_النباتية #QuranicBotanicGarden #اليوم_العالمي_للتربة #WorldSoilDay",
 f2:"معرض تنوّع التربة في قطر · وأنت، ما تعهّدك؟",ph:"صورتك هنا",
-mT:"نسخنا نص منشورك",mB:"بعد أن يفتح فيسبوك أو إنستجرام، اضغط مطوّلًا في خانة الكتابة، واختر «لصق».",mGo:"افتح المشاركة",needP:"التقط صورة أولًا من الخطوة 2",copied:"نُسخ نص المنشور، فالصقه في منشورك",saved:"حُفظت الصورة",savedAlt:"حُفظت الصورة، فانشرها من إنستجرام أو فيسبوك",needN:"اكتب اسمك أولًا",
+cpb:"📋 انسخ نص المنشور",cpd:"✓ نُسخ النص",mT:"نسخنا نص منشورك",mB:"بعد أن يفتح فيسبوك أو إنستجرام، اضغط مطوّلًا في خانة الكتابة، واختر «لصق».",mGo:"افتح المشاركة",needP:"التقط صورة أولًا من الخطوة 2",copied:"نُسخ نص المنشور، فالصقه في منشورك",saved:"حُفظت الصورة",savedAlt:"حُفظت الصورة، فانشرها من إنستجرام أو فيسبوك",needN:"اكتب اسمك أولًا",
 wam:n=>"السلام عليكم، أنا "+n+".\nزرتُ معرض تنوّع التربة في قطر، ونشرتُ صورتي وتعهّدي، وأرغب في استلام النبتة الهدية من المشتل."},
 en:{h1:"Qatar’s Soil Diversity Exhibition",sub:"“And within the land are neighboring plots” (Qur’an 13:4, Saheeh International)<br>World Soil Day · 5 December 2026",
 gift:"🌿 Share your photo and pledge, then collect a <b>free plant</b> from the Garden’s nursery",
@@ -96,7 +97,7 @@ nm:"Your name",wa:"Send your name to the Garden on WhatsApp",
 tip:"When you tap “Share”, the caption is copied automatically. Paste it into your post, and tag @quranicgarden in your story.",
 cap:p=>"I visited Qatar’s Soil Diversity Exhibition at the Qur’anic Botanic Garden for World Soil Day 🌱\n"+p.replace('|',', ')+".\nWhat’s yours? Come and visit the exhibition.\n📍 Qur’anic Botanic Garden, Education City\n@quranicgarden\n#QuranicBotanicGarden #حديقة_القرآن_النباتية #WorldSoilDay #SoilDay2026",
 f2:"Qatar’s Soil Diversity Exhibition · What’s your pledge?",ph:"Your photo here",
-mT:"Your caption is copied",mB:"When Facebook or Instagram opens, press and hold in the text box, then tap “Paste”.",mGo:"Open sharing",needP:"Take a photo first (Step 2)",copied:"Caption copied. Paste it into your post",saved:"Photo saved",savedAlt:"Photo saved. Post it from Instagram or Facebook",needN:"Please enter your name first",
+cpb:"📋 Copy the caption",cpd:"✓ Caption copied",mT:"Your caption is copied",mB:"When Facebook or Instagram opens, press and hold in the text box, then tap “Paste”.",mGo:"Open sharing",needP:"Take a photo first (Step 2)",copied:"Caption copied. Paste it into your post",saved:"Photo saved",savedAlt:"Photo saved. Post it from Instagram or Facebook",needN:"Please enter your name first",
 wam:n=>"Hello, I am "+n+".\nI visited Qatar’s Soil Diversity Exhibition, shared my photo and pledge, and would like to collect my free plant from the nursery."}};
 let L=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
 const $=id=>document.getElementById(id);
@@ -140,11 +141,18 @@ $('pick').onclick=()=>$('f').click();
 $('f').onchange=e=>{const fl=e.target.files[0];if(!fl)return;load(URL.createObjectURL(fl)).then(i=>{photo=i;draw();});};
 const msg=k=>$('msg').textContent=k?T[L][k]:'';
 const blob=()=>new Promise(r=>c.toBlob(r,'image/jpeg',.92));
-async function copy(){try{await navigator.clipboard.writeText(T[L].cap(T[L].P[PI]));return true}catch(e){return false}}
+function copySync(){const txt=T[L].cap(T[L].P[PI]);let ok=false;
+ try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';ta.style.fontSize='16px';document.body.appendChild(ta);
+  const r=document.createRange();r.selectNodeContents(ta);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);ta.setSelectionRange(0,txt.length);
+  ok=document.execCommand('copy');document.body.removeChild(ta);}catch(e){}
+ if(!ok&&navigator.clipboard){navigator.clipboard.writeText(txt).then(()=>{},()=>{});ok=true}
+ return ok}
+async function copy(){return copySync()}
 function save(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='soil-day-qbg.jpg';a.click()}
 let FILE=null;
+$('cp').onclick=()=>{const ok=copySync();$('cp').textContent=ok?T[L].cpd:T[L].cpb;if(!ok){const r=document.createRange();r.selectNodeContents($('cap'));const se=getSelection();se.removeAllRanges();se.addRange(r);}setTimeout(()=>{$('cp').textContent=T[L].cpb},2500)};
 $('share').onclick=async()=>{if(!photo){msg('needP');return}
- const ok=await copy();const b=await blob();FILE=new File([b],'soil-day-qbg.jpg',{type:'image/jpeg'});
+ const ok=copySync();const b=await blob();FILE=new File([b],'soil-day-qbg.jpg',{type:'image/jpeg'});
  if(!(navigator.canShare&&navigator.canShare({files:[FILE]}))){save(b);msg('savedAlt');return}
  $('mdl').style.display='flex';};
 $('mGo').onclick=async()=>{$('mdl').style.display='none';try{await navigator.share({files:[FILE],text:T[L].cap(T[L].P[PI])});}catch(e){}};
