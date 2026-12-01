@@ -63,6 +63,7 @@ header img{display:block;width:min(320px,85%);height:auto;margin:14px auto 4px}
 </div>
 <div id="mdl" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9;align-items:center;justify-content:center"><div style="background:#fff;border-radius:16px;padding:22px;max-width:420px;margin:18px;text-align:center;line-height:1.9"><div style="font-size:2rem">✅</div><div data-t="mT" style="color:var(--g);font-weight:bold;font-size:1.1rem"></div><div data-t="mB" style="margin:8px 0 4px"></div><button class="btn pri" id="mGo" data-t="mGo"></button></div></div>
 <script>
+function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}}
 const WA="97470499499";
 const T={
 ar:{h1:"معرض تنوّع التربة في قطر",sub:"﴿وَفِي الْأَرْضِ قِطَعٌ مُّتَجَاوِرَاتٌ﴾ (الرعد: 4)<br>اليوم العالمي للتربة · 5 ديسمبر 2026",
@@ -107,8 +108,8 @@ function setL(l){L=l;const t=T[l];document.documentElement.lang=l;document.docum
  document.title=l=='ar'?'معرض تنوّع التربة في قطر | شارك تعهّدك':'Qatar’s Soil Diversity Exhibition | Share your pledge';draw();}
 $('mPost').onclick=()=>{MODE='post';$('mPost').classList.add('on');$('mStory').classList.remove('on');draw()};
 $('mStory').onclick=()=>{MODE='story';$('mStory').classList.add('on');$('mPost').classList.remove('on');draw()};
-document.querySelectorAll('.pl').forEach(b=>b.onclick=()=>{PI=+b.dataset.i;setL(L)});
-$('bAr').onclick=()=>setL('ar');$('bEn').onclick=()=>setL('en');
+document.querySelectorAll('.pl').forEach(b=>b.onclick=()=>{PI=+b.dataset.i;setL(L);ev('pledge-'+(PI+1)+'-'+L)});
+$('bAr').onclick=()=>{setL('ar');ev('lang-ar')};$('bEn').onclick=()=>{setL('en');ev('lang-en')};
 
 const c=$('c'),x=c.getContext('2d'),W=1080;let H=1350,B=1010,MODE='post';
 const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
@@ -138,7 +139,7 @@ function draw(){H=MODE=='story'?1920:1350;B=MODE=='story'?1440:930;c.height=H;co
  [qbg,wsd]=await Promise.all([load('qbg2026.png'),load('wsd_h.png')]);setL(L);})();
 setL(L);
 $('pick').onclick=()=>$('f').click();
-$('f').onchange=e=>{const fl=e.target.files[0];if(!fl)return;load(URL.createObjectURL(fl)).then(i=>{photo=i;draw();});};
+$('f').onchange=e=>{const fl=e.target.files[0];if(!fl)return;load(URL.createObjectURL(fl)).then(i=>{photo=i;draw();ev('photo')});};
 const msg=k=>$('msg').textContent=k?T[L][k]:'';
 const blob=()=>new Promise(r=>c.toBlob(r,'image/jpeg',.92));
 function copySync(){const txt=T[L].cap(T[L].P[PI]);let ok=false;
@@ -150,13 +151,14 @@ function copySync(){const txt=T[L].cap(T[L].P[PI]);let ok=false;
 async function copy(){return copySync()}
 function save(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='soil-day-qbg.jpg';a.click()}
 let FILE=null;
-$('cp').onclick=()=>{const ok=copySync();$('cp').textContent=ok?T[L].cpd:T[L].cpb;if(!ok){const r=document.createRange();r.selectNodeContents($('cap'));const se=getSelection();se.removeAllRanges();se.addRange(r);}setTimeout(()=>{$('cp').textContent=T[L].cpb},2500)};
+$('cp').onclick=()=>{const ok=copySync();ev('copy');$('cp').textContent=ok?T[L].cpd:T[L].cpb;if(!ok){const r=document.createRange();r.selectNodeContents($('cap'));const se=getSelection();se.removeAllRanges();se.addRange(r);}setTimeout(()=>{$('cp').textContent=T[L].cpb},2500)};
 $('share').onclick=async()=>{if(!photo){msg('needP');return}
  const ok=copySync();const b=await blob();FILE=new File([b],'soil-day-qbg.jpg',{type:'image/jpeg'});
  if(!(navigator.canShare&&navigator.canShare({files:[FILE]}))){save(b);msg('savedAlt');return}
  $('mdl').style.display='flex';};
-$('mGo').onclick=async()=>{$('mdl').style.display='none';try{await navigator.share({files:[FILE],text:T[L].cap(T[L].P[PI])});}catch(e){}};
+$('mGo').onclick=async()=>{$('mdl').style.display='none';ev('share-'+MODE+'-pledge-'+(PI+1)+'-'+L);try{await navigator.share({files:[FILE],text:T[L].cap(T[L].P[PI])});}catch(e){}};
 $('save').onclick=async()=>{if(!photo){msg('needP');return}save(await blob());msg('saved')};
 $('wa').onclick=()=>{const n=$('nm').value.trim();if(!n){msg('needN');return}
- location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(T[L].wam(n));};
-</script></body></html>
+ ev('whatsapp-'+L);location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(T[L].wam(n));};
+</script><script data-goatcounter="https://mmamh83.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
