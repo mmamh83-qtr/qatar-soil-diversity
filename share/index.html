@@ -128,7 +128,10 @@ function draw(){H=MODE=='story'?1920:1350;B=MODE=='story'?1440:930;c.height=H;co
  x.fillStyle='#2f6b4f';x.font='400 '+(L=='ar'?27:24)+'px '+F;const ls=wrap(sp[1]||'',W-110);
  ls.slice(0,2).forEach((l,i)=>x.fillText(l,W/2,B+284+i*37));
  x.fillStyle='#b08a45';fit(t.f2,L=='ar'?22:20,16,'400');x.fillText(t.f2,W/2,B+(ls.length>1?360:328));
- x.fillStyle='#b08a45';x.font='400 '+(L=='ar'?26:24)+'px '+F;x.direction=L=='ar'?'rtl':'ltr';x.fillText(L=='ar'?'#حديقة_القرآن_النباتية   #اليوم_العالمي_للتربة':'#QuranicBotanicGarden   #WorldSoilDay',W/2,B+(ls.length>1?398:366));}
+ x.fillStyle='#b08a45';x.font='400 '+(L=='ar'?26:24)+'px '+F;const ty=B+(ls.length>1?398:366);
+ if(L=='ar'){const a='@quranicgarden   ',r='#اليوم_العالمي_للتربة';x.textAlign='left';x.direction='ltr';const wa=x.measureText(a).width;x.direction='rtl';const wr=x.measureText(r).width;const x0=(W-wa-wr)/2;
+  x.direction='rtl';x.textAlign='right';x.fillText(r,x0+wr,ty);x.direction='ltr';x.textAlign='left';x.fillText(a,x0+wr+18,ty);x.textAlign='center';}
+ else{x.direction='ltr';x.fillText('@quranicgarden   #WorldSoilDay',W/2,ty);}}
 (async()=>{try{await Promise.all(['400 40px "Noto Kufi Arabic"','300 24px "Noto Kufi Arabic"','400 30px "Montserrat"'].map(f=>document.fonts.load(f)))}catch(e){}
  [qbg,wsd]=await Promise.all([load('qbg2026.png'),load('wsd_h.png')]);setL(L);})();
 setL(L);
