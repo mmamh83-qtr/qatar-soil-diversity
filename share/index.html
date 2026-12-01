@@ -34,14 +34,6 @@ header img{display:block;width:min(320px,85%);height:auto;margin:14px auto 4px}
 <p class="sub" data-t="sub"></p>
 <div class="gift" data-t="gift"></div>
 <div class="card">
-<div class="step" data-t="s1"></div>
-<h2 data-t="q"></h2>
-<button class="opt" data-ok="0" data-t="o1"></button>
-<button class="opt" data-ok="1" data-t="o2"></button>
-<button class="opt" data-ok="0" data-t="o3"></button>
-<div class="ans" id="ans" data-t="ans"></div>
-</div>
-<div class="card">
 <div class="step" data-t="sP"></div>
 <h2 data-t="hP"></h2>
 <button class="opt pl" data-i="0"></button><button class="opt pl" data-i="1"></button><button class="opt pl" data-i="2"></button><button class="opt pl" data-i="3"></button><button class="opt pl" data-i="4"></button>
@@ -76,34 +68,34 @@ gift:"🌿 انشر صورتك وتعهّدك، ثم تفضّل باستلام <
 s1:"الخطوة 1",q:"لماذا تتشقّق التربة الطينية عند الجفاف؟",
 o1:"لأن الشمس تحرقها",o2:"لأن الطين ينكمش عندما يفقد الماء",o3:"لأن الرياح تكسرها",
 ans:"التربة الغنية بالطين تنتفخ عندما تبتل، وتنكمش عندما تجف. ومع الانكماش تتشقّق القشرة إلى مضلعات متجاورة. ويمكنك أن ترى ذلك في لوحة «حين تعطش الأرض» في المعرض.",
-sP:"الخطوة 2",hP:"اختر تعهّدك",
+sP:"الخطوة 1",hP:"اختر تعهّدك",
 P:["أتعهّد أن أزرع في حديقتي نباتات تناسب تربة قطر|لأني عرفت من المعرض أن لكل تربة نباتًا يناسبها","أتعهّد ألّا أترك تربة حديقتي مكشوفة|لأني عرفت من المعرض أن الحصى فوق التربة يحفظ رطوبتها ويخفّف حرارتها","أتعهّد أن أترك أوراق الشجر المتساقطة تحت الشجرة|لأني عرفت من المعرض أن التربة تحت الشجرة أغنى وأخصب","أتعهّد أن أسقي نباتاتي بقدر حاجتها فقط|لأني عرفت من المعرض أن الماء الزائد يطرد الهواء من التربة، فتختنق الجذور","أتعهّد أن أحكي لأهلي وأصدقائي عن قيمة التربة|لأني عرفت من المعرض أن بضعة سنتيمترات منها قد تحتاج نحو ألف سنة لتتكوّن"],
-s2:"الخطوة 3",h2b:"التقط صورة في المعرض",pick:"📷 التقط صورة أو اخترها من جوالك",priv:"تبقى صورتك على جوالك، ولا تُرفع إلى أي موقع.",
+s2:"الخطوة 2",h2b:"التقط صورة في المعرض",pick:"📷 التقط صورة أو اخترها من جوالك",priv:"تبقى صورتك على جوالك، ولا تُرفع إلى أي موقع.",
 mpost:"منشور",mstory:"قصة (ستوري)",
-s3:"الخطوة 4",h2c:"انشرها وأشِر إلى الحديقة",share:"انشر على إنستجرام أو فيسبوك",save:"احفظ الصورة",
+s3:"الخطوة 3",h2c:"انشرها وأشِر إلى الحديقة",share:"انشر على إنستجرام أو فيسبوك",save:"احفظ الصورة",
 g2:"🎁 بعد النشر، أرسل اسمك إلى الحديقة على واتساب، لنتفق معك على موعد استلام <b>النبتة الهدية</b> من المشتل.",
 nm:"اسمك",wa:"أرسل اسمك إلى الحديقة على واتساب",
 tip:"عند الضغط على «انشر» يُنسخ نص المنشور تلقائيًا، فالصقه في منشورك، وأضف إشارة <bdi dir=\"ltr\">@quranicgarden</bdi> في القصة.",
-cap:p=>"زرتُ معرض تنوّع التربة في قطر في حديقة القرآن النباتية، بمناسبة اليوم العالمي للتربة 🌱\n"+p.replace('|','، ')+".\nوأنت، ما تعهّدك؟ تعال وزُر المعرض.\n📍 أكسجين بارك – المدينة التعليمية\n@quranicgarden\n#WorldSoilDay #اليوم_العالمي_للتربة #حديقة_القرآن_النباتية",
+cap:p=>"زرتُ معرض تنوّع التربة في قطر في حديقة القرآن النباتية، بمناسبة اليوم العالمي للتربة 🌱\n"+p.replace('|','، ')+".\nوأنت، ما تعهّدك؟ تعال وزُر المعرض.\n📍 حديقة القرآن النباتية – المدينة التعليمية\n@quranicgarden\n#حديقة_القرآن_النباتية #QuranicBotanicGarden #اليوم_العالمي_للتربة #WorldSoilDay",
 f2:"معرض تنوّع التربة في قطر · وأنت، ما تعهّدك؟",ph:"صورتك هنا",
-needP:"التقط صورة أولًا من الخطوة 3",copied:"نُسخ نص المنشور، فالصقه في منشورك",saved:"حُفظت الصورة",savedAlt:"حُفظت الصورة، فانشرها من إنستجرام أو فيسبوك",needN:"اكتب اسمك أولًا",
+needP:"التقط صورة أولًا من الخطوة 2",copied:"نُسخ نص المنشور، فالصقه في منشورك",saved:"حُفظت الصورة",savedAlt:"حُفظت الصورة، فانشرها من إنستجرام أو فيسبوك",needN:"اكتب اسمك أولًا",
 wam:n=>"السلام عليكم، أنا "+n+".\nزرتُ معرض تنوّع التربة في قطر، ونشرتُ صورتي وتعهّدي، وأرغب في استلام النبتة الهدية من المشتل."},
 en:{h1:"Qatar’s Soil Diversity Exhibition",sub:"“And within the land are neighboring plots” (Qur’an 13:4, Saheeh International)<br>World Soil Day · 5 December 2026",
 gift:"🌿 Share your photo and pledge, then collect a <b>free plant</b> from the Garden’s nursery",
 s1:"Step 1",q:"Why does clay soil crack when it dries?",
 o1:"Because the sun burns it",o2:"Because clay shrinks when it loses water",o3:"Because the wind breaks it",
 ans:"Clay-rich soil swells when it gets wet and shrinks when it dries. As it shrinks, the surface cracks into neighboring polygons. You can see this on the panel “When the land is thirsty” in the exhibition.",
-sP:"Step 2",hP:"Choose your pledge",
+sP:"Step 1",hP:"Choose your pledge",
 P:["I pledge to grow plants in my garden that suit Qatar’s soil|because I learned at the exhibition that every soil has plants that suit it","I pledge not to leave my garden soil bare|because I learned at the exhibition that gravel on top of the soil keeps it moist and cooler","I pledge to leave fallen leaves under the tree|because I learned at the exhibition that the soil under a tree is richer and more fertile","I pledge to water my plants only as much as they need|because I learned at the exhibition that too much water pushes the air out of the soil, and the roots suffocate","I pledge to tell my family and friends about the value of soil|because I learned at the exhibition that a few centimeters of it can take about a thousand years to form"],
-s2:"Step 3",h2b:"Take a photo at the exhibition",pick:"📷 Take a photo or choose one from your phone",priv:"Your photo stays on your phone. Nothing is uploaded to any website.",
+s2:"Step 2",h2b:"Take a photo at the exhibition",pick:"📷 Take a photo or choose one from your phone",priv:"Your photo stays on your phone. Nothing is uploaded to any website.",
 mpost:"Post",mstory:"Story",
-s3:"Step 4",h2c:"Share it and tag the Garden",share:"Share on Instagram or Facebook",save:"Save photo",
+s3:"Step 3",h2c:"Share it and tag the Garden",share:"Share on Instagram or Facebook",save:"Save photo",
 g2:"🎁 After posting, send your name to the Garden on WhatsApp, and we will arrange a time for you to collect your <b>free plant</b> from the nursery.",
 nm:"Your name",wa:"Send your name to the Garden on WhatsApp",
 tip:"When you tap “Share”, the caption is copied automatically. Paste it into your post, and tag @quranicgarden in your story.",
-cap:p=>"I visited Qatar’s Soil Diversity Exhibition at the Qur’anic Botanic Garden for World Soil Day 🌱\n"+p.replace('|',', ')+".\nWhat’s yours? Come and visit the exhibition.\n📍 Oxygen Park, Education City\n@quranicgarden\n#WorldSoilDay #SoilDay2026 #QuranicBotanicGarden",
+cap:p=>"I visited Qatar’s Soil Diversity Exhibition at the Qur’anic Botanic Garden for World Soil Day 🌱\n"+p.replace('|',', ')+".\nWhat’s yours? Come and visit the exhibition.\n📍 Qur’anic Botanic Garden, Education City\n@quranicgarden\n#QuranicBotanicGarden #حديقة_القرآن_النباتية #WorldSoilDay #SoilDay2026",
 f2:"Qatar’s Soil Diversity Exhibition · What’s your pledge?",ph:"Your photo here",
-needP:"Take a photo first (Step 3)",copied:"Caption copied. Paste it into your post",saved:"Photo saved",savedAlt:"Photo saved. Post it from Instagram or Facebook",needN:"Please enter your name first",
+needP:"Take a photo first (Step 2)",copied:"Caption copied. Paste it into your post",saved:"Photo saved",savedAlt:"Photo saved. Post it from Instagram or Facebook",needN:"Please enter your name first",
 wam:n=>"Hello, I am "+n+".\nI visited Qatar’s Soil Diversity Exhibition, shared my photo and pledge, and would like to collect my free plant from the nursery."}};
 let L=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';
 const $=id=>document.getElementById(id);
@@ -115,8 +107,7 @@ $('mPost').onclick=()=>{MODE='post';$('mPost').classList.add('on');$('mStory').c
 $('mStory').onclick=()=>{MODE='story';$('mStory').classList.add('on');$('mPost').classList.remove('on');draw()};
 document.querySelectorAll('.pl').forEach(b=>b.onclick=()=>{PI=+b.dataset.i;setL(L)});
 $('bAr').onclick=()=>setL('ar');$('bEn').onclick=()=>setL('en');
-document.querySelectorAll('.opt:not(.pl)').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.opt:not(.pl)').forEach(x=>x.classList.add(x.dataset.ok==1?'ok':'no'));$('ans').style.display='block';});
+
 const c=$('c'),x=c.getContext('2d'),W=1080;let H=1350,B=1010,MODE='post';
 const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
 let qbg=null,wsd=null,photo=null,PI=0;
