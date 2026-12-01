@@ -1,0 +1,112 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>وفي الأرض قطع متجاورات | شارك تجربتك</title>
+<meta name="description" content="معرض حديقة القرآن النباتية احتفاءً باليوم العالمي للتربة">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+:root{--g:#11402d;--gold:#b08a45;--br:#4b2b17;--cr:#f6efe2}
+body{background:var(--cr);color:var(--br);font-family:'Noto Kufi Arabic',sans-serif;margin:0}
+.w{max-width:520px;margin:0 auto;padding:16px 18px 40px}
+h1{color:var(--g);font-size:1.5rem;margin:.3em 0 .1em;text-align:center}
+.sub{text-align:center;color:var(--gold);margin:0 0 18px;font-size:.95rem}
+.card{background:#fff;border:1px solid #e3d5b8;border-radius:14px;padding:16px;margin:14px 0}
+.step{color:var(--gold);font-size:.85rem;margin-bottom:4px}
+h2{color:var(--g);font-size:1.1rem;margin:0 0 10px}
+.opt{display:block;width:100%;text-align:right;background:var(--cr);border:1px solid #e3d5b8;border-radius:10px;padding:11px 12px;margin:7px 0;font:inherit;color:var(--br);cursor:pointer}
+.opt.ok{background:#dbeedd;border-color:#3d8b55}.opt.no{background:#f6dcd6;border-color:#c0624c}
+.ans{display:none;margin-top:10px;line-height:1.9;font-size:.95rem}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:13px;font:inherit;font-size:1rem;cursor:pointer;margin-top:10px}
+.pri{background:var(--g);color:#fff}.sec{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+canvas{width:100%;border-radius:10px;display:block;margin-top:8px;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.cap{unicode-bidi:plaintext;background:var(--cr);border-radius:10px;padding:10px;font-size:.88rem;line-height:1.8;margin-top:10px;white-space:pre-line}
+.note{font-size:.8rem;color:#7a6a58;margin-top:8px;line-height:1.7}
+.gift{background:var(--g);color:#fff;border-radius:12px;padding:12px 14px;text-align:center;line-height:1.8;font-size:.95rem}
+.gift2{background:#fff7e6;border:1.5px dashed var(--gold);border-radius:12px;padding:12px;margin-top:12px;text-align:center;line-height:1.8;color:var(--g)}
+.msg{color:#3d8b55;font-size:.9rem;margin-top:8px;min-height:1.2em}
+header img{display:block;max-width:220px;margin:6px auto}
+</style></head><body>
+<header><img src="qbg2026.png" alt="حديقة القرآن النباتية - Qur'anic Botanic Garden"></header>
+<div class="w">
+<h1>﴿وَفِي الْأَرْضِ قِطَعٌ مُّتَجَاوِرَاتٌ﴾</h1>
+<p class="sub">اليوم العالمي للتربة · 5 ديسمبر 2026</p>
+<div class="gift">🌿 شارك صورتك من المعرض، واحصل على <b>نبتة ريحان هدية</b> من الحديقة</div>
+
+<div class="card">
+<div class="step">الخطوة 1</div>
+<h2>ما المقصود بـ«قطع متجاورات» في الآية؟</h2>
+<button class="opt" data-ok="0">قطع من الحجارة مرصوصة بعضها فوق بعض</button>
+<button class="opt" data-ok="1">بقاع من الأرض متلاصقة، تختلف تربتها وما تُنبته</button>
+<button class="opt" data-ok="0">حقول متجاورة مزروعة بمحصول واحد</button>
+<div class="ans" id="ans">هي بقاع من الأرض يجاور بعضها بعضًا، ومع ذلك تختلف: هذه طيبة تُنبت، وتلك سبخة مالحة لا تُنبت. وهذا ما تراه في عيّنات المعرض: رملية وطينية وسبخة وروضة، كلها من أرض قطر.</div>
+</div>
+
+<div class="card">
+<div class="step">الخطوة 2</div>
+<h2>التقط صورة من المعرض</h2>
+<input type="file" id="f" accept="image/*" hidden>
+<button class="btn pri" id="pick">📷 التقط صورة أو اختر من جوالك</button>
+<canvas id="c" width="1080" height="1350"></canvas>
+<p class="note">تُعالَج صورتك على جوالك فقط، ولا تُرفع إلى أي خادم.</p>
+</div>
+
+<div class="card">
+<div class="step">الخطوة 3</div>
+<h2>شاركها مع الحديقة</h2>
+<div class="cap" id="cap"></div>
+<button class="btn pri" id="share">مشاركة على إنستجرام أو فيسبوك</button>
+<button class="btn sec" id="save">حفظ الصورة</button>
+<div class="msg" id="msg"></div>
+<div class="gift2">🎁 بعد النشر، أرسل اسمك للحديقة على واتساب، ثم اعرض منشورك على فريق المعرض واستلم <b>نبتة ريحان هدية</b>.
+<input id="nm" placeholder="اسمك" style="display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:11px;border:1px solid #e3d5b8;border-radius:10px;font:inherit">
+<button class="btn pri" id="wa" style="background:#1f8f4e">إرسال للحديقة على واتساب</button></div>
+<p class="note">عند الضغط على «مشاركة» يُنسخ النص تلقائيًا؛ الصقه في المنشور، وأضِف إشارة <bdi dir="ltr">@quranicgarden</bdi> في القصة.</p>
+</div>
+</div>
+<script>
+const WA="97470499499";
+const CAP="زرتُ معرض «وفي الأرض قطع متجاورات» في حديقة القرآن النباتية احتفاءً باليوم العالمي للتربة 🌱\nتعرّفتُ على تنوّع تربة قطر… والآن دورك! تعال وزُر المعرض.\n📍 أكسجين بارك – المدينة التعليمية\n@quranicgarden\n#WorldSoilDay #اليوم_العالمي_للتربة #حديقة_القرآن_النباتية";
+document.getElementById('cap').textContent=CAP;
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.opt').forEach(x=>x.classList.add(x.dataset.ok==1?'ok':'no'));
+ document.getElementById('ans').style.display='block';});
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1080,H=1350,B=980;
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
+let qbg,wsd,photo=null;
+async function draw(){
+ x.fillStyle='#f6efe2';x.fillRect(0,0,W,H);
+ if(photo){const s=Math.max(W/photo.width,B/photo.height),w=photo.width*s,h=photo.height*s;
+  x.drawImage(photo,(W-w)/2,(B-h)/2,w,h);}
+ else{x.fillStyle='#e8dcc4';x.fillRect(0,0,W,B);x.fillStyle='#9a8466';x.font='44px "Noto Kufi Arabic"';
+  x.textAlign='center';x.direction='rtl';x.fillText('صورتك هنا',W/2,B/2);}
+ x.fillStyle='#f6efe2';x.fillRect(0,B,W,H-B);
+ x.fillStyle='#b08a45';x.fillRect(0,B,W,6);
+ if(qbg){const w=520,h=qbg.height*w/qbg.width;x.drawImage(qbg,W-50-w,B+22,w,h);}
+ if(wsd){const h=150,w=wsd.width*h/wsd.height;x.drawImage(wsd,70,B+18,w,h);}
+ x.textAlign='center';x.direction='rtl';const cx=W/2;
+ x.fillStyle='#11402d';x.font='400 38px "Noto Kufi Arabic"';x.fillText('وفي الأرض قطع متجاورات',cx,B+228);
+ x.fillStyle='#4b2b17';x.font='400 27px "Noto Kufi Arabic"';x.fillText('زرتُ المعرض… والآن دورك!  ·  اليوم العالمي للتربة 5 ديسمبر 2026',cx,B+276);
+ x.fillStyle='#b08a45';x.font='400 25px "Noto Kufi Arabic"';x.direction='ltr';
+ x.fillText('@quranicgarden   #WorldSoilDay',W/2,B+322);
+ x.direction='rtl';x.fillText('#اليوم_العالمي_للتربة',W/2,B+358);
+}
+(async()=>{try{await document.fonts.load('400 44px "Noto Kufi Arabic"');await document.fonts.load('300 24px "Noto Kufi Arabic"')}catch(e){}
+ [qbg,wsd]=await Promise.all([load('qbg2026.png'),load('wsd.png')]);draw();})();
+document.getElementById('pick').onclick=()=>document.getElementById('f').click();
+document.getElementById('f').onchange=e=>{const fl=e.target.files[0];if(!fl)return;
+ const u=URL.createObjectURL(fl);load(u).then(i=>{photo=i;draw();});};
+const msg=t=>document.getElementById('msg').textContent=t;
+const blob=()=>new Promise(r=>c.toBlob(r,'image/jpeg',.92));
+async function copy(){try{await navigator.clipboard.writeText(CAP);return true}catch(e){return false}}
+document.getElementById('share').onclick=async()=>{
+ if(!photo){msg('التقط صورة أولًا من الخطوة 2');return}
+ const ok=await copy();const b=await blob();const file=new File([b],'soil-day-qbg.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],text:CAP});msg(ok?'تم نسخ النص، الصقه في منشورك':'')}catch(e){}}
+ else{save(b);msg((ok?'تم نسخ النص. ':'')+'حُفظت الصورة؛ انشرها من تطبيق إنستجرام أو فيسبوك')}};
+function save(b){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='soil-day-qbg.jpg';a.click()}
+document.getElementById('save').onclick=async()=>{if(!photo){msg('التقط صورة أولًا من الخطوة 2');return}save(await blob());msg('حُفظت الصورة')};
+document.getElementById('wa').onclick=()=>{const n=document.getElementById('nm').value.trim();
+ if(!n){msg('اكتب اسمك أولًا');return}
+ const t="السلام عليكم، أنا "+n+"\nزرتُ معرض «وفي الأرض قطع متجاورات» ونشرتُ صورتي احتفاءً باليوم العالمي للتربة، وأرغب في استلام نبتة الهدية.";
+ location.href="https://wa.me/"+WA+"?text="+encodeURIComponent(t);};
+</script></body></html>
