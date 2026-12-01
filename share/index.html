@@ -111,7 +111,7 @@ $('bAr').onclick=()=>setL('ar');$('bEn').onclick=()=>setL('en');
 const c=$('c'),x=c.getContext('2d'),W=1080;let H=1350,B=1010,MODE='post';
 const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=s});
 let qbg=null,wsd=null,photo=null,PI=0;
-function draw(){H=MODE=='story'?1920:1350;B=MODE=='story'?1480:975;c.height=H;const t=T[L],F=L=='ar'?'"Noto Kufi Arabic"':'"Montserrat","Noto Kufi Arabic"';
+function draw(){H=MODE=='story'?1920:1350;B=MODE=='story'?1440:930;c.height=H;const t=T[L],F=L=='ar'?'"Noto Kufi Arabic"':'"Montserrat","Noto Kufi Arabic"';
  x.fillStyle='#f6efe2';x.fillRect(0,0,W,H);x.textAlign='center';
  if(photo){const s=Math.max(W/photo.width,B/photo.height),w=photo.width*s,h=photo.height*s;x.drawImage(photo,(W-w)/2,(B-h)/2,w,h);}
  else{x.fillStyle='#e8dcc4';x.fillRect(0,0,W,B);x.fillStyle='#9a8466';x.font='44px '+F;x.direction=L=='ar'?'rtl':'ltr';x.fillText(t.ph,W/2,B/2);}
@@ -127,7 +127,8 @@ function draw(){H=MODE=='story'?1920:1350;B=MODE=='story'?1480:975;c.height=H;co
  x.fillStyle='#11402d';fit(sp[0],L=='ar'?44:38,24,'400');x.fillText(sp[0],W/2,B+240);
  x.fillStyle='#2f6b4f';x.font='400 '+(L=='ar'?27:24)+'px '+F;const ls=wrap(sp[1]||'',W-110);
  ls.slice(0,2).forEach((l,i)=>x.fillText(l,W/2,B+284+i*37));
- x.fillStyle='#b08a45';fit(t.f2,L=='ar'?22:20,16,'400');x.fillText(t.f2,W/2,B+(ls.length>1?360:328));}
+ x.fillStyle='#b08a45';fit(t.f2,L=='ar'?22:20,16,'400');x.fillText(t.f2,W/2,B+(ls.length>1?360:328));
+ x.fillStyle='#b08a45';x.font='400 '+(L=='ar'?26:24)+'px '+F;x.direction=L=='ar'?'rtl':'ltr';x.fillText(L=='ar'?'#حديقة_القرآن_النباتية   #اليوم_العالمي_للتربة':'#QuranicBotanicGarden   #WorldSoilDay',W/2,B+(ls.length>1?398:366));}
 (async()=>{try{await Promise.all(['400 40px "Noto Kufi Arabic"','300 24px "Noto Kufi Arabic"','400 30px "Montserrat"'].map(f=>document.fonts.load(f)))}catch(e){}
  [qbg,wsd]=await Promise.all([load('qbg2026.png'),load('wsd_h.png')]);setL(L);})();
 setL(L);
